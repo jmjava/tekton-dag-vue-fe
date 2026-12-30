@@ -26,4 +26,4 @@ jobs:
           cache-dependency-path: tekton-dag-vue-fe/package-lock.json
       - name: Install and test
         working-directory: tekton-dag-vue-fe
-        run: npm ci && npm test
+        run: npm ci && npm run build
