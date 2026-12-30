@@ -1,0 +1,12 @@
+name: dependency review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  review:
+    uses: jmjava/github-actions/.github/workflows/reusable-dependency-review.yml@main
