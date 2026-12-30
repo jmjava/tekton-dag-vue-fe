@@ -8,7 +8,22 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    uses: jmjava/github-actions/.github/workflows/reusable-node-ci.yml@main
-    with:
-      install-command: npm ci
-      test-command: npm test --if-present
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tekton-dag-vue-fe
+      - uses: actions/checkout@v4
+        with:
+          repository: jmjava/tekton-dag
+          sparse-checkout: libs/baggage-node
+          sparse-checkout-cone-mode: false
+          path: tekton-dag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tekton-dag-vue-fe/package-lock.json
+      - name: Install and test
+        working-directory: tekton-dag-vue-fe
+        run: npm ci && npm test
